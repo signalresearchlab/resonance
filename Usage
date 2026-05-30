@@ -1,0 +1,12 @@
+# Listen to FM radio
+rtl_sdr -s 240000 -f 98.5e6 - | resonance convert u8_f | resonance fm | resonance convert f_s16 | aplay
+
+# Find direction of a signal (KILLER FEATURE!)
+resonance rtl --freq 868e6 --antennas 2 | resonance doa music
+# Output: Signal at 142 degrees
+
+# Decode aircraft ADS-B
+resonance rtl --freq 1090e6 --bandwidth 2.4e6 | resonance decode adsb
+
+# Spectrum analysis
+resonance rtl --freq 100e6 --bandwidth 2.4e6 | resonance fft | resonance waterfall

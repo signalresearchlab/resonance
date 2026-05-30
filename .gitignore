@@ -1,0 +1,13 @@
+build/
+*.o
+*.a
+*.so
+resonance
+*.raw
+*.wav
+*.log
+.DS_Store
+*.swp
+*~
+*.out
+cmake-build-*/
